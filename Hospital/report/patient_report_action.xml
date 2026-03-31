@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="action_report_patient" model="ir.actions.report">
+            <field name="name">Patient Report</field>
+            <field name="model">hospital.patient</field>
+            <field name="report_type">qweb-pdf</field>
+        <field name="report_name">Hospital.report_patient_template</field>
+        <field name="report_file">Hospital.report_patient_template</field>
+            <field name="print_report_name">'Patient - %s' % (object.name)</field>
+        </record>
+
+    </data>
+</odoo>

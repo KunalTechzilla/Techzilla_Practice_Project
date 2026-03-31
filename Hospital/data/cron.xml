@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_mark_patient_active" model="ir.actions.server">
+        <field name="name">Mark Patient Active</field>
+        <field name="model_id" ref="model_hospital_patient"/>
+        <field name="state">code</field>
+        <field name="code">
+if records:
+    for patient in records:
+        if patient.pending_amount == 0:
+            patient.write({'state': 'active'})
+        </field>
+    </record>
+
+</odoo>

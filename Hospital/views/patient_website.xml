@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+
+    <template id="patient_detail_page">
+        <t t-call="website.layout">
+
+            <div class="container mt-4">
+                <h2>Patient Details</h2>
+
+                <table class="table table-bordered">
+                    <tr>
+                        <th>Name</th>
+                        <td><t t-esc="patient.name"/></td>
+                    </tr>
+
+                    <tr>
+                        <th>Doctor</th>
+                        <td><t t-esc="patient.doctor_id.name"/></td>
+                    </tr>
+
+                    <tr>
+                        <th>Total Visits</th>
+                        <td><t t-esc="patient.visit_count"/></td>
+                    </tr>
+
+                    <tr>
+                        <th>Pending Amount</th>
+                        <td><t t-esc="patient.pending_amount"/></td>
+                    </tr>
+                </table>
+
+
+                <h4>Visits</h4>
+
+                <table class="table table-striped">
+                    <tr>
+                        <th>Doctor</th>
+                        <th>Disease</th>
+                        <th>Amount</th>
+                    </tr>
+
+                    <t t-foreach="patient.visit_ids" t-as="v">
+                        <tr>
+                            <td><t t-esc="v.doctor_id.name"/></td>
+                            <td><t t-esc="v.disease_id.name"/></td>
+                            <td><t t-esc="v.final_amount"/></td>
+                        </tr>
+                    </t>
+
+                </table>
+
+            </div>
+
+        </t>
+    </template>
+
+</odoo>

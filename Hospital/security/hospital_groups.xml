@@ -1,0 +1,24 @@
+<!--<odoo>-->
+
+<!--    &lt;!&ndash; Module Category &ndash;&gt;-->
+<!--    <record id="module_category_hospital" model="ir.module.category">-->
+<!--        <field name="name">Hospital</field>-->
+<!--        <field name="sequence">10</field>-->
+<!--    </record>-->
+
+<!--    &lt;!&ndash; Hospital User Group &ndash;&gt;-->
+<!--    <record id="group_hospital_user" model="res.groups">-->
+<!--        <field name="name">Hospital User</field>-->
+<!--        <field name="category_id" ref="module_category_hospital"/>-->
+<!--    </record>-->
+
+<!--    &lt;!&ndash; Hospital Manager Group &ndash;&gt;-->
+<!--    <record id="group_hospital_manager" model="res.groups">-->
+<!--        <field name="name">Hospital Manager</field>-->
+<!--        <field name="category_id" ref="module_category_hospital"/>-->
+
+<!--        &lt;!&ndash; Manager inherits User rights &ndash;&gt;-->
+<!--        <field name="implied_ids" eval="[(4, ref('group_hospital_user'))]"/>-->
+<!--    </record>-->
+
+<!--</odoo>-->

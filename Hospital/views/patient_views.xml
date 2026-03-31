@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+
+    <record id="action_hospital_patient" model="ir.actions.act_window">
+        <field name="name">Patients</field>
+        <field name="res_model">hospital.patient</field>
+        <field name="view_mode">list,form,kanban</field>
+        <field name="search_view_id" ref="view_hospital_patient_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first patient</p>
+        </field>
+    </record>
+
+
+
+    <record id="view_hospital_patient_list" model="ir.ui.view">
+        <field name="name">hospital.patient.list</field>
+        <field name="model">hospital.patient</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="age"/>
+                <field name="gender"/>
+                <field name="doctor_id"/>
+                <field name="state"/>
+                <field name="pending_amount" sum="Total Pending"/>
+                <field name="total_paid" sum="Total Paid"/>
+            </list>
+        </field>
+    </record>
+
+
+
+    <record id="view_hospital_patient_form" model="ir.ui.view">
+        <field name="name">hospital.patient.form</field>
+        <field name="model">hospital.patient</field>
+        <field name="arch" type="xml">
+
+            <form>
+                <header>
+
+                    <button name="%(action_report_patient)d"
+                            type="action"
+                            string="Print Report"
+                            class="oe_highlight"/>
+
+                        <button name="action_mark_pending_payment"
+        type="object"
+        string="Update Status"
+        class="oe_highlight"/>
+
+                    <button name="action_open_website"
+        type="object"
+        string="View on Website"
+        class="oe_highlight"/>
+
+
+                    <field name="state" widget="statusbar"/>
+
+                </header>
+
+                <sheet>
+
+
+                    <div class="oe_button_box" name="button_box">
+
+                        <button name="action_open_visits"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-calendar">
+
+                            <div class="o_stat_info">
+                                <field name="visit_count" widget="statinfo"/>
+                                <span>Visits</span>
+                            </div>
+
+                        </button>
+
+                    </div>
+
+
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="age"/>
+                            <field name="gender"/>
+                            <field name="phone"/>
+                            <field name="email"/>
+                        </group>
+
+                        <group>
+                            <field name="doctor_id"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+
+
+                    <notebook>
+
+
+                  <page string="💰 Payment Details">
+
+    <group col="3">
+        <field name="total_fees" readonly="1"/>
+        <field name="total_paid"/>
+        <field name="pending_amount" readonly="1"/>
+    </group>
+
+    <separator string="Payment Actions"/>
+
+    <group>
+        <button name="%(action_add_payment_wizard)d"
+                string="Add Payment"
+                type="action"
+                class="btn-primary"
+                context="{'default_patient_id': id}"/>
+    </group>
+
+    <group>
+        <div class="o_form_label">Status:</div>
+
+        <div>
+            <span invisible="pending_amount == 0"
+                  class="text-danger">
+                Payment Pending
+            </span>
+
+            <span invisible="pending_amount > 0"
+                  class="text-success">
+                Fully Paid
+            </span>
+        </div>
+    </group>
+
+</page>
+
+
+                        <page string="Visits">
+                            <field name="visit_ids">
+                                <list editable="bottom">
+                                    <field name="doctor_id"/>
+                                    <field name="disease_id"/>
+                                    <field name="consultation_fee"/>
+                                    <field name="discount"/>
+                                    <field name="final_amount"/>
+                                </list>
+                            </field>
+                        </page>
+
+                    </notebook>
+
+                </sheet>
+            </form>
+
+        </field>
+    </record>
+
+
+
+    <record id="view_hospital_patient_search" model="ir.ui.view">
+        <field name="name">hospital.patient.search</field>
+        <field name="model">hospital.patient</field>
+        <field name="arch" type="xml">
+
+            <search>
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="email"/>
+
+                <filter name="active" string="Active" domain="[('active','=',True)]"/>
+                <filter name="inactive" string="Inactive" domain="[('active','=',False)]"/>
+                <filter name="pending_payment"
+                        string="Pending Payment"
+                        domain="[('state','=','pending_payment')]"/>
+            </search>
+
+        </field>
+    </record>
+
+
+
+    <record id="view_hospital_patient_kanban" model="ir.ui.view">
+        <field name="name">hospital.patient.kanban</field>
+        <field name="model">hospital.patient</field>
+        <field name="arch" type="xml">
+
+            <kanban>
+
+                <field name="name"/>
+                <field name="age"/>
+                <field name="gender"/>
+                <field name="doctor_id"/>
+                <field name="state"/>
+                <field name="pending_amount"/>
+
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click">
+                            <div class="oe_kanban_details">
+                                <strong><field name="name"/></strong>
+                                <div><field name="age"/> years</div>
+                                <div><field name="gender"/></div>
+                                <div>Doctor: <field name="doctor_id"/></div>
+                                <div>Status: <field name="state"/></div>
+                                <div>Pending: <field name="pending_amount"/></div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+
+            </kanban>
+
+        </field>
+    </record>
+
+</odoo>

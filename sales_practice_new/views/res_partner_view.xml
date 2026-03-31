@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+    <record id="view_partner_form_access_control" model="ir.ui.view">
+        <field name="name">res.partner.form.product.access.control</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Product Access Control"
+                      name="product_access_control_tab"
+                      autofocus="0">
+
+
+                    <div class="o_row mb-3">
+                        <div class="o_field_widget o_field_boolean_toggle">
+                            <field name="product_access_control"
+                                   widget="boolean_toggle"
+                                   options="{'terminology': {
+                                       'string_true':  'Access Control ON',
+                                       'string_false': 'Access Control OFF',
+                                       'hover_true':   'Click to disable',
+                                       'hover_false':  'Click to enable'
+                                   }}"/>
+                        </div>
+                    </div>
+
+                    <!-- ── Inactive notice ── -->
+<!--                    <div class="alert alert-secondary o_form_label mb-3"-->
+<!--                         role="alert"-->
+<!--                         invisible="product_access_control">-->
+<!--                        <i class="fa fa-toggle-off me-2 text-muted"/>-->
+<!--                        <strong>Access control is OFF.</strong>-->
+<!--                        This customer can order any available product.-->
+<!--                        Enable the toggle above to restrict their purchases.-->
+<!--                    </div>-->
+
+                    <!-- ── Active warning banner ── -->
+<!--                    <div class="alert alert-warning mb-3"-->
+<!--                         role="alert"-->
+<!--                         invisible="not product_access_control">-->
+<!--                        <i class="fa fa-shield me-2"/>-->
+<!--                        <strong>Access Control is ACTIVE.</strong>-->
+<!--                        Only the products listed below can be added to this-->
+<!--                        customer's sale orders. Any other product will be blocked.-->
+<!--                    </div>-->
+
+                    <!-- ── Approved products panel (visible only when active) ── -->
+                    <group string="Approved Product List"
+                           invisible="not product_access_control">
+
+                        <div class="o_field_widget" colspan="2">
+
+                            <div class="mb-2">
+                                <span class="badge rounded-pill text-bg-success me-1">
+                                    <field name="approved_product_count"
+                                           readonly="1"
+                                           nolabel="1"/>
+                                </span>
+                                <span class="text-muted small">product(s) approved</span>
+                            </div>
+
+
+                            <field name="approved_product_list"
+                                   nolabel="1"
+                                   widget="many2many_tags"
+                                   options="{
+                                       'no_create':      True,
+                                       'no_create_edit': True,
+                                       'no_open':        False
+                                   }"
+                                   placeholder="Search and add approved products…"/>
+                        </div>
+
+
+                        <div class="alert alert-danger mt-2" colspan="2"
+                             invisible="approved_product_count != 0 or not product_access_control">
+                            <i class="fa fa-exclamation-circle me-1"/>
+                            No products have been approved yet. Sale orders for this
+                            customer cannot be confirmed until at least one product
+                            is added above.
+                        </div>
+                    </group>
+
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+
+    <record id="view_sale_order_access_control_banner" model="ir.ui.view">
+        <field name="name">sale.order.form.access.control.banner</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="has_access_control" invisible="1"/>
+
+
+<!--                <div class="alert alert-danger o_form_label mt-1 mb-2"-->
+<!--                     role="alert"-->
+<!--                     invisible="not has_access_control">-->
+<!--                    <div class="d-flex align-items-center">-->
+<!--                        <i class="fa fa-lock fa-lg me-3 text-danger"/>-->
+<!--                        <div>-->
+<!--                            <strong>Product Access Control is Active</strong><br/>-->
+<!--                            <span class="text-muted small">-->
+<!--                                This customer has product restrictions.-->
+<!--                                Only their approved products can be added to this order.-->
+<!--                                Attempting to save an unapproved product will raise a validation error.-->
+<!--                            </span>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

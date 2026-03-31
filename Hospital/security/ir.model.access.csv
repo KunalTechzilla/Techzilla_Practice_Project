@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hospital_patient_user,hospital.patient.user,model_hospital_patient,,1,1,1,1
+access_hospital_patient_visit_user,hospital.patient.visit.user,model_hospital_patient_visit,,1,1,1,1
+access_hospital_doctor_user,hospital.doctor.user,model_hospital_doctor,,1,1,1,1
+access_hospital_disease_user,hospital.disease.user,model_hospital_disease,,1,1,1,1
+access_add_payment_wizard,add.payment.wizard,model_add_payment_wizard,,1,1,1,1
+
+

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <template id="report_patient_template">
+            <t t-call="web.basic_layout">
+                <t t-foreach="docs" t-as="o">
+
+                    <div class="page">
+                        <h2>Patient Report</h2>
+
+                        <p><strong>Name:</strong> <t t-esc="o.name"/></p>
+                        <p><strong>Doctor:</strong> <t t-esc="o.doctor_id.name"/></p>
+                        <p><strong>Total Visits:</strong> <t t-esc="o.visit_count"/></p>
+
+                        <br/>
+
+                        <table class="table table-bordered" style="width:100%;">
+                            <thead>
+                                <tr>
+                                    <th>Total Fees</th>
+                                    <th>Total Paid</th>
+                                    <th>Pending Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><t t-esc="o.total_fees"/></td>
+                                    <td><t t-esc="o.total_paid"/></td>
+                                    <td><t t-esc="o.pending_amount"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <br/>
+
+                        <h3>Visits</h3>
+
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Doctor</th>
+                                    <th>Disease</th>
+                                    <th>Fee</th>
+                                    <th>Discount</th>
+                                    <th>Final Amount</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr t-foreach="o.visit_ids" t-as="visit">
+                                    <td><t t-esc="visit.doctor_id.name"/></td>
+                                    <td><t t-esc="visit.disease_id.name"/></td>
+                                    <td><t t-esc="visit.consultation_fee"/></td>
+                                    <td><t t-esc="visit.discount"/></td>
+                                    <td><t t-esc="visit.final_amount"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </t>
+            </t>
+        </template>
+
+    </data>
+</odoo>
