@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_movie_theatre_root" name="Movie Theatre" sequence="10"/>
+    <menuitem id="menu_movie" name="Movies" parent="menu_movie_theatre_root" action="action_movie" sequence="10"/>
+    <menuitem id="menu_screen" name="Screens" parent="menu_movie_theatre_root" action="action_screen" sequence="20"/>
+    <menuitem id="menu_customer" name="Customers" parent="menu_movie_theatre_root" action="action_customer" sequence="30"/>
+    <menuitem id="menu_ticket" name="Tickets" parent="menu_movie_theatre_root" action="action_ticket" sequence="40"/>
+</odoo>

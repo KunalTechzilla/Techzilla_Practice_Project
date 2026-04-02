@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+    <record id="action_report_purchase_order_abra" model="ir.actions.report">
+        <field name="name">Purchase Order (Abra)</field>
+        <field name="model">purchase.order</field>
+        <field name="report_type">qweb-pdf</field>
+
+
+        <field name="report_name">abra_purchase_report.report_purchase_order_abra</field>
+
+        <field name="report_file">abra_purchase_report.report_purchase_order_abra</field>
+        <field name="print_report_name">'PO - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="purchase.model_purchase_order"/>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>

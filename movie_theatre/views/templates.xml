@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+   <template id="movie_list_template" name="Movie List">
+    <t t-call="website.layout">
+        <div class="container mt-4">
+            <h2>Movies</h2>
+
+            <t t-foreach="movies" t-as="movie">
+                <div class="border p-3 mb-3">
+                    <h4><t t-esc="movie.movie_name"/></h4>
+
+                    <p>
+                        Language: <t t-esc="movie.language"/> |
+                        Duration: <t t-esc="movie.duration"/> mins
+                    </p>
+
+                    <a t-attf-href="/movie/booking/{{ movie.id }}"
+                       class="btn btn-primary">
+                        Book Ticket
+                    </a>
+                </div>
+            </t>
+        </div>
+    </t>
+</template>
+
+
+  <template id="booking_form" name="Booking Form">
+    <t t-call="website.layout">
+        <div class="container mt-4">
+            <h3>Book: <t t-esc="movie.movie_name"/></h3>
+
+            <form method="post">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                <input type="text" name="name" placeholder="Name" required="required" class="form-control mb-2"/>
+                <input type="tel" name="mobile" placeholder="Mobile" required="required" class="form-control mb-2"/>
+                <input type="email" name="email" placeholder="Email" class="form-control mb-2"/>
+                <input type="number" name="num_tickets" value="1" min="1" class="form-control mb-2"/>
+
+                <button type="submit" class="btn btn-success">
+                    Confirm Booking
+                </button>
+            </form>
+        </div>
+    </t>
+</template>
+
+
+ <template id="booking_success" name="Booking Success">
+    <t t-call="website.layout">
+        <div class="container mt-5 text-center">
+
+            <h2 class="text-success">Booking Created </h2>
+
+            <p>Ticket: <t t-esc="ticket.ticket_number"/></p>
+            <p>Movie: <t t-esc="ticket.movie_id.movie_name"/></p>
+            <p>Tickets: <t t-esc="ticket.number_of_tickets"/></p>
+            <p>Status: <t t-esc="ticket.state"/></p>
+
+
+            <a t-attf-href="/movie/pay/{{ ticket.id }}"
+               class="btn btn-success mt-3">
+                Pay Now
+            </a>
+
+            <a t-attf-href="/movie/cancel/{{ ticket.id }}"
+               class="btn btn-danger mt-2">
+                Cancel Ticket
+            </a>
+
+
+            <br/>
+            <a href="/movies" class="btn btn-primary mt-3">
+                Book Another Movie
+            </a>
+
+        </div>
+    </t>
+</template>
+
+    <template id="payment_success" name="Payment Success">
+    <t t-call="website.layout">
+        <div class="container mt-5 text-center">
+
+            <h2 class="text-success">Payment Successful </h2>
+
+            <p>Ticket: <t t-esc="ticket.ticket_number"/></p>
+            <p>Status: <b>Paid</b></p>
+
+             <a t-attf-href="/movie/cancel/{{ ticket.id }}"
+               class="btn btn-danger mt-2">
+                Cancel Ticket
+            </a>
+
+            <a href="/movies" class="btn btn-primary mt-3">
+                Book Another Movie
+            </a>
+
+        </div>
+    </t>
+</template>
+
+    <template id="cancel_success" name="Cancel Success">
+    <t t-call="website.layout">
+        <div class="container mt-5 text-center">
+            <h2 class="text-danger">Ticket Cancelled </h2>
+
+            <p>Ticket: <t t-esc="ticket.ticket_number"/></p>
+
+            <a href="/movies" class="btn btn-primary mt-3">
+                Book Again
+            </a>
+        </div>
+    </t>
+</template>
+
+    <template id="payment_success" name="Payment Success">
+    <t t-call="website.layout">
+        <div class="container mt-5 text-center">
+
+            <h2 class="text-success">Payment Successful </h2>
+
+            <p>Ticket: <t t-esc="ticket.ticket_number"/></p>
+            <p>Status: <b>Paid</b></p>
+
+            <a href="/movies" class="btn btn-primary mt-3">
+                Book Another Movie
+            </a>
+
+        </div>
+    </t>
+</template>
+
+</odoo>

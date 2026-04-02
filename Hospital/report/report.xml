@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- REPORT ACTION -->
+    <record id="action_patient_asset_handover_report" model="ir.actions.report">
+        <field name="name">IT Asset Handover</field>
+        <field name="model">hospital.patient</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">Hospital.report_patient_asset_handover</field>
+        <field name="report_file">Hospital.report_patient_asset_handover</field>
+        <field name="print_report_name">'IT Asset Handover'</field>
+    </record>
+
+
+    <!-- TEMPLATE -->
+    <template id="report_patient_asset_handover">
+        <t t-call="web.basic_layout">
+
+            <div class="page">
+
+<style>
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10pt;
+}
+
+.main-box {
+    border: 2px solid #000;
+    padding: 15px 20px;
+}
+
+/* HEADER */
+.form-no {
+    text-align: right;
+    font-size: 8pt;
+}
+
+.company {
+    text-align: center;
+    font-size: 20pt;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.title {
+    text-align: center;
+    font-size: 13pt;
+    font-weight: bold;
+    text-decoration: underline;
+    margin-bottom: 12px;
+}
+
+/* LINE + CHECKBOX */
+.line {
+    display: inline-block;
+    border-bottom: 1px solid #000;
+    height: 14px;
+}
+
+.cb {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border: 1px solid #000;
+    margin: 0 3px;
+}
+
+/* TABLE */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table td {
+    padding: 5px 4px;
+    vertical-align: bottom;
+}
+
+/* DASH */
+.dash {
+    border-top: 1px dashed #000;
+    margin: 10px 0;
+}
+
+/* DECLARATION */
+.declaration ol {
+    margin-left: 18px;
+    line-height: 1.6;
+}
+
+/* REMARK */
+.remark-line {
+    border-bottom: 1px solid #000;
+    height: 16px;
+    margin-top: 6px;
+}
+
+/* SIGNATURE */
+.sign-table {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.sign-line {
+    border-bottom: 1px solid #000;
+    height: 25px;
+}
+
+.center {
+    text-align: center;
+}
+
+/* FOOT BOX */
+.dept-head {
+    text-align: center;
+    font-weight: bold;
+    margin: 12px 0 5px;
+}
+
+.dept-box {
+    border: 1px solid #000;
+    padding: 10px;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 10px;
+}
+</style>
+
+
+<div class="main-box">
+
+    <!-- HEADER -->
+    <div class="form-no">FORM FD-442a</div>
+    <div class="company">UNIESTATE INFORMATION TECHNOLOGY</div>
+    <div class="title">IT Asset Handover</div>
+
+
+    <!-- ROW 1 -->
+    <table class="table">
+        <tr>
+            <td><b>Date:</b></td>
+            <td><span class="line" style="width:140px;"></span></td>
+
+            <td>
+                <b>Laptop:</b>
+                <span class="cb"></span> New
+                <span class="cb"></span> Used
+
+                &#160;&#160;
+
+                <b>Sim:</b>
+                <span class="cb"></span> New
+                <span class="cb"></span> Used
+            </td>
+        </tr>
+
+        <!-- ROW 2 -->
+        <tr>
+            <td><b>Acquisition Date:</b></td>
+            <td><span class="line" style="width:160px;"></span></td>
+
+            <td>
+                <b>Acquisition Cost:</b>
+                <span class="line" style="width:140px;"></span>
+            </td>
+        </tr>
+
+        <!-- ROW 3 -->
+        <tr>
+            <td><b>Device Details:</b></td>
+            <td><span class="line" style="width:200px;"></span></td>
+
+            <td>
+                <b>Serial Number:</b>
+                <span class="line" style="width:140px;"></span>
+            </td>
+        </tr>
+
+        <!-- ROW 4 -->
+        <tr>
+            <td><b>Mobile No:</b></td>
+            <td><span class="line" style="width:160px;"></span></td>
+
+            <td>
+                <b>Others:</b>
+                <span class="line" style="width:140px;"></span>
+            </td>
+        </tr>
+    </table>
+
+
+    <div class="dash"></div>
+
+
+    <!-- DECLARATION -->
+    <div class="declaration">
+        <b>Declaration: I hereby confirm the below</b>
+        <ol>
+            <li>IT Assets will be utilized for performing my duties and will remain asset of the company</li>
+            <li>No Un-authorized software will be installed without prior approval from IT Department</li>
+            <li>The company will be compensated for any damage other than normal wear and tear</li>
+            <li>IT Asset will be returned as and when demanded by IT / HR Department</li>
+            <li>All ICT systems are subject to monitoring</li>
+        </ol>
+    </div>
+
+
+    <!-- REMARK -->
+    <div>
+        <b>Remarks:</b>
+        <div class="remark-line"></div>
+        <div class="remark-line"></div>
+    </div>
+
+
+    <!-- SIGNATURE TABLE -->
+    <table class="table sign-table">
+        <tr>
+            <td class="sign-line"></td>
+            <td class="sign-line"></td>
+            <td class="sign-line"></td>
+            <td class="sign-line"></td>
+        </tr>
+        <tr class="center">
+            <td>Name</td>
+            <td>Employee ID</td>
+            <td>Designation</td>
+            <td>Dept/Location</td>
+        </tr>
+    </table>
+
+    <table class="table sign-table">
+        <tr>
+            <td class="sign-line"></td>
+            <td class="sign-line"></td>
+            <td class="sign-line"></td>
+        </tr>
+        <tr class="center">
+            <td>Receiver Signature</td>
+            <td>IT Manager</td>
+            <td>HR Manager</td>
+        </tr>
+    </table>
+
+
+    <div class="dash"></div>
+
+
+    <!-- DEPARTMENT -->
+    <div class="dept-head">For IT / HR Department Use</div>
+
+    <div class="dept-box">
+        <table class="table">
+            <tr>
+                <td>
+                    <div class="line" style="width:100%;"></div>
+                    Return Date
+                </td>
+                <td>
+                    <div class="line" style="width:100%;"></div>
+                    Asset Condition
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <div class="line" style="width:100%;"></div>
+                    Received By
+                </td>
+                <td>
+                    <div class="line" style="width:100%;"></div>
+                    Signature
+                </td>
+            </tr>
+        </table>
+    </div>
+
+
+    <div class="footer">Hospital Management System</div>
+
+</div>
+
+            </div>
+
+        </t>
+    </template>
+
+</odoo>

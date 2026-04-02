@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_sale_order_form_product_restriction" model="ir.ui.view">
+        <field name="name">sale.order.form.product.restriction</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Inject computed fields so view domain can reference them -->
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="allowed_product_ids" invisible="1"/>
+                <field name="has_product_restriction" invisible="1"/>
+<!--                <div class="alert alert-warning mb0"-->
+<!--                     invisible="not has_product_restriction">-->
+<!--                    &#x26A0;&#xFE0F; This customer has a <strong>product restriction</strong>.-->
+<!--                    Only their assigned products can be selected.-->
+<!--                </div>-->
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

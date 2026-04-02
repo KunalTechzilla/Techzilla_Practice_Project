@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ticket_list" model="ir.ui.view">
+        <field name="name">movie.ticket.list</field>
+        <field name="model">movie.ticket</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="ticket_number"/>
+                <field name="movie_id"/>
+                <field name="screen_id"/>
+                <field name="customer_id"/>
+                <field name="number_of_tickets"/>
+                <field name="total_amount"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+   <record id="view_ticket_form" model="ir.ui.view">
+    <field name="name">movie.ticket.form</field>
+    <field name="model">movie.ticket</field>
+    <field name="arch" type="xml">
+        <form string="Movie Ticket">
+            <header>
+                <button name="action_pay_ticket"
+                        type="object"
+                        string="Pay"
+                        class="btn-primary"
+                        invisible="state != 'draft'"/>
+
+               <button name="action_cancel_ticket"
+                        type="object"
+                        string="Cancel"
+                        class="btn-danger"
+                        confirm="Are you sure you want to cancel this ticket?"
+                        invisible="state == 'cancelled'"/>
+
+                <button name="action_reset_draft"
+                    type="object"
+                    string="Reset to Draft"
+                    invisible="state != 'cancelled'"/>
+
+                <field name="state" widget="statusbar"
+                       statusbar_visible="draft,paid,cancelled"/>
+            </header>
+
+            <sheet>
+                <group>
+                    <group>
+                        <field name="ticket_number" readonly="1"/>
+                        <field name="movie_id"/>
+                        <field name="screen_id"
+                               domain="[('movie_id','=',movie_id)]"/>
+                    </group>
+
+                    <group>
+                        <field name="customer_id"/>
+                        <field name="number_of_tickets"/>
+                        <field name="total_amount" readonly="1"/>
+                    </group>
+                </group>
+            </sheet>
+        </form>
+    </field>
+</record>
+
+    <record id="view_ticket_search" model="ir.ui.view">
+        <field name="name">movie.ticket.search</field>
+        <field name="model">movie.ticket</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="ticket_number"/>
+                <field name="movie_id"/>
+                <field name="customer_id"/>
+                <filter name="state" string="State" domain="[]" context="{'group_by':'state'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ticket" model="ir.actions.act_window">
+        <field name="name">Tickets</field>
+        <field name="res_model">movie.ticket</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

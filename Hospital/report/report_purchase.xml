@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+    <record id="action_lpo_static" model="ir.actions.report">
+        <field name="name">LPO Static</field>
+        <field name="model">hospital.patient</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">Hospital.report_lpo_static</field>
+        <field name="report_file">Hospital.report_lpo_static</field>
+    </record>
+
+
+    <template id="report_lpo_static">
+        <t t-call="web.basic_layout">
+
+            <t t-set="margin_top" t-value="5"/>
+            <t t-set="margin_bottom" t-value="5"/>
+            <t t-set="margin_left" t-value="5"/>
+            <t t-set="margin_right" t-value="5"/>
+
+            <div class="page">
+
+<style>
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10pt;
+}
+
+.page {
+    border: 2px solid #000;
+    padding: 15px;
+    height: 900px;
+}
+
+.title-box {
+    border: 1px solid #000;
+    background: #d9d9d9;
+    text-align: center;
+    font-weight: bold;
+    font-size: 14pt;
+    padding: 6px;
+    margin-bottom: 10px;
+}
+
+.box-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.box-table td {
+    padding: 5px;
+    font-size: 9pt;
+}
+
+.gray {
+    background: #d9d9d9;
+    font-weight: bold;
+}
+
+
+.section-head {
+    background: #d9d9d9;
+    font-weight: bold;
+    padding: 4px;
+    margin-bottom: 5px;
+    border:1px solid black;
+}
+
+.text-block {
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+
+.items-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.items-table th, .items-table td {
+    border: 1px solid #000;
+    padding: 5px;
+    font-size: 9pt;
+}
+
+.items-table th {
+    background: #bfbfbf;
+    text-align: center;
+}
+
+.text-right { text-align: right; }
+.text-center { text-align: center; }
+
+
+.totals-table {
+    width: 35%;
+    float: right;
+    border-collapse: collapse;
+    margin-top: 5px;
+}
+
+.totals-table td {
+    border: 1px solid #000;
+    padding: 5px;
+
+}
+
+
+.notes-box {
+    width: 60%;
+    border: 1px solid #000;
+    margin-top: 20px;
+    padding: 8px;
+    font-size: 9pt;
+}
+
+
+.signature-row {
+    width: 100%;
+    margin-top: 60px;
+    text-align: center;
+    font-size: 9pt;
+}
+</style>
+
+
+                <table style="width:100%;border:none;">
+                    <tr>
+                        <td style="width:50%;">
+                            <b style="font-size:30px;">LOGO</b>
+                            <div class="title-box">PURCHASE ORDER</div>
+                        </td>
+
+                        <td style="width:40%;">
+                            <table class="box-table">
+                                <tr>
+                                    <td class="gray">P.O. #</td>
+                                    <td>26-0797</td>
+                                </tr>
+                                <tr>
+                                    <td class="gray">DATE</td>
+                                    <td>14-Mar-26</td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+
+
+                <table style="width:100%; margin-top:10px; border-collapse:collapse;border:0;">
+    <tr>
+
+
+        <td style="width:50%; padding-right:10px; vertical-align:top; border:none;">
+
+
+            <div style="background:#bfbfbf; font-weight:bold; padding:6px; border:1px solid #000;">
+                SHIP FROM:
+            </div>
+
+
+            <div style="padding:8px 2px; line-height:1.5;">
+                <b>METAL COATING L.L.C</b><br/>
+                Umm Al Quwain<br/>
+                Branch, Umm Dera,<br/>
+                Umm Al Quwain - UAE<br/><br/>
+                TRN: 100321057000003
+            </div>
+
+        </td>
+
+
+        <td style="width:50%; padding-left:10px; vertical-align:top;">
+
+
+            <div style="background:#bfbfbf; font-weight:bold; padding:6px; border:1px solid #000;">
+                SHIP TO:
+            </div>
+
+
+            <div style="padding:8px 2px; line-height:1.5;">
+                <b>ABRA VM &amp; SD INTERNATIONAL FZ LLC</b><br/>
+                #C38, Abra Roundabout,<br/>
+                Dubai Production city,<br/>
+                T: +971 4 449 4064, F: +971 4 449 4063<br/><br/>
+                TRN #: 100322736800003
+            </div>
+
+        </td>
+
+    </tr>
+</table>
+
+
+                <table class="box-table" style="margin-top:10px;">
+                    <tr>
+                        <td class="gray text-center">Quote Ref #</td>
+                        <td class="gray text-center">Payment Terms</td>
+                    </tr>
+                    <tr>
+                        <td class="text-center">MCAM - 9739, MCAM - 9740, MCAM - 9737, MCAM - 9738, MCAM - 9733, MCAM - 9734</td>
+                        <td class="text-center">30 DAYS FROM THE MONTH END</td>
+                    </tr>
+                </table>
+
+
+                <table class="items-table">
+                    <tr>
+                        <th>SL#</th>
+                        <th>DESCRIPTION</th>
+                        <th>JOB REF</th>
+                        <th>QTY</th>
+                        <th>UOM</th>
+                        <th>UNIT PRICE</th>
+                        <th>AMOUNT (AED)</th>
+                    </tr>
+
+                    <tr>
+                        <td class="text-center">1</td>
+                        <td>Metal Coating<br/>DO NO: MP/3620, PVD Ccoating as per sample, qty &amp; dim as per DO</td>
+                        <td class="text-center">25-5011</td>
+                        <td class="text-center">1.00</td>
+                        <td class="text-center">LS</td>
+                        <td class="text-right">600.00</td>
+                        <td class="text-right">600.00</td>
+                    </tr>
+
+                    <tr>
+                        <td class="text-center">2</td>
+                        <td>DO NO: MP/3618, PVD Ccoating as per sample, qty &amp; dim as per DO</td>
+                        <td class="text-center">25-5011</td>
+                        <td class="text-center">1.00</td>
+                        <td class="text-center">LS</td>
+                        <td class="text-right">340.00</td>
+                        <td class="text-right">340.00</td>
+                    </tr>
+
+                    <tr>
+                        <td class="text-center">3</td>
+                        <td>DO NO: MP/3621, PVD as per sample, Qty &amp; dim as per DO</td>
+                        <td class="text-center">6A-6343</td>
+                        <td class="text-center">1.00</td>
+                        <td class="text-center">LS</td>
+                        <td class="text-right">775.00</td>
+                        <td class="text-right">775.00</td>
+                    </tr>
+
+                    <tr>
+                        <td class="text-center">4</td>
+                        <td>DO NO: MP/3622, PVD as per sample, Qty &amp; dim as per DO</td>
+                        <td class="text-center">6A-6268</td>
+                        <td class="text-center">1.00</td>
+                        <td class="text-center">LS</td>
+                        <td class="text-right">1,826.00</td>
+                        <td class="text-right">1,826.00</td>
+                    </tr>
+
+                    <tr>
+                        <td class="text-center">5</td>
+                        <td>Plating for Metal Fabrication<br/>PVD Coating as per sample- DO NO: MP/3624</td>
+                        <td class="text-center">6A-6268</td>
+                        <td class="text-center">1.00</td>
+                        <td class="text-center">LS</td>
+                        <td class="text-right">4,974.14</td>
+                        <td class="text-right">4,974.14</td>
+                    </tr>
+
+                    <tr>
+                        <td class="text-center">6</td>
+                        <td>PVD Coating as per sample- DO NO: MP/3625</td>
+                        <td class="text-center">6A-6268</td>
+                        <td class="text-center">1.00</td>
+                        <td class="text-center">LS</td>
+                        <td class="text-right">1,456.62</td>
+                        <td class="text-right">1,456.62</td>
+                    </tr>
+
+
+                   <tr style="background:#d9d9d9;">
+                    <td colspan="5"><b>Ten Thousand Four Hundred Seventy Dirhams and Thirty Eight Fils</b></td>
+                    <td class="text-right"><b>Sub Total AED</b></td>
+                    <td class="text-right">9,971.76</td>
+                </tr>
+                </table>
+
+
+                <table class="totals-table">
+                    <tr>
+                        <td>Less Discount</td>
+                        <td class="text-right">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>VAT @ 5%</td>
+                        <td class="text-right">498.59</td>
+                    </tr>
+                    <tr style="background:#d9d9d9;">
+                        <td><b>Grand Total AED</b></td>
+                        <td class="text-right"><b>10,470.35</b></td>
+                    </tr>
+                </table>
+
+
+                <div class="notes-box">
+                    <ol>
+                        <li>Copy of our PO should be attached to all invoices</li>
+                        <li>Please indicate our PO # on your invoices and correspondence</li>
+                        <li>Invoice must be forwarded to our Accounts Department For</li>
+                        <li>Final Invoice Payment Processing Timeline 10 Working Days</li>
+                    </ol>
+                </div>
+
+
+                <table class="signature-row">
+                    <tr>
+                        <td>Prepared By</td>
+                        <td>Checked By</td>
+                        <td>Verified By</td>
+                        <td>Authorised Signatory</td>
+                    </tr>
+                </table>
+
+            </div>
+
+        </t>
+    </template>
+
+</odoo>

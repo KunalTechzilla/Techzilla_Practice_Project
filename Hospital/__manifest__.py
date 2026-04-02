@@ -6,7 +6,7 @@
     'author': 'Your Company',
 
 
-    'depends': ['base', 'web', 'mail', 'website'],
+    'depends': ['base', 'web', 'mail', 'website','hr'],
 
     'data': [
         'security/ir.model.access.csv',
@@ -15,12 +15,15 @@
         'data/cron.xml',
         'report/patient_report_template.xml',
         'report/patient_report_action.xml',
+        'report/report.xml',
+        'report/report_purchase.xml',
         'views/patient_website.xml',
         'views/patient_views.xml',
         'views/doctor_views.xml',
         'views/disease_views.xml',
         'views/patient_visit_views.xml',
-        'views/menus.xml',
+        'views/menus.xml'
+
     ],
 
     'installable': True,

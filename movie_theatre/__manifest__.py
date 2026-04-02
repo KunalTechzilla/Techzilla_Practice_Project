@@ -1,0 +1,21 @@
+{
+    'name': 'Movie Theatre Management',
+    'version': '19.0.1.0.0',
+    'depends': ['base', 'web', 'website'],
+    'data': [
+        'security/ir.model.access.csv',
+        'data/ticket_sequence.xml',
+        'views/movie_views.xml',
+        'views/screen_views.xml',
+        'views/customer_views.xml',
+        'views/ticket_views.xml',
+        'views/payment_wizard_view.xml',
+        'views/menus.xml',
+        'views/templates.xml',
+    ],
+    'demo': [],
+    'installable': True,
+    'application': True,
+    'auto_install': False,
+    'license': 'LGPL-3',
+}
